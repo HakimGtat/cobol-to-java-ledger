@@ -1,0 +1,17 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  30  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+000001 FIRST CUSTOMER               100.00           10.00            0.00            0.00            0.00          110.00
+000003 THIRD CUSTOMER               100.00           10.05            0.00            0.00            0.00          110.05
+
+OPENING BALANCE                        200.00
++ CHARGES                               20.05
+- PAYMENTS                               0.00
++ ADJUSTMENTS                            0.00
++ INTEREST                               0.00
+= CLOSING BALANCE                      220.05
+
+ACCOUNTS                            2
+TRANSACTIONS READ                  10
+TRANSACTIONS POSTED                 2
+TRANSACTIONS REJECTED               8
+OVER LIMIT, NO INTEREST             0

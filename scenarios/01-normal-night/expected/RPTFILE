@@ -1,0 +1,20 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  30  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+001001 MAPLE HARDWARE             1,250.00          199.99          500.00            0.00            6.64          956.63
+001002 RIVERSIDE BAKERY              45.00-           0.00            0.00            0.00            0.00           45.00-
+001003 NORTH SHORE TOWING         9,800.75            0.00        9,800.75            0.00            0.00            0.00
+001004 BIRCH LANE FLORIST             0.00           74.25            0.00            0.00            0.52           74.77
+001007 HARBOUR CAFE                 333.10            0.00            0.00           13.10-           2.62          322.62
+
+OPENING BALANCE                     11,338.85
++ CHARGES                              274.24
+- PAYMENTS                          10,300.75
++ ADJUSTMENTS                           13.10-
++ INTEREST                               9.78
+= CLOSING BALANCE                    1,309.02
+
+ACCOUNTS                            5
+TRANSACTIONS READ                   5
+TRANSACTIONS POSTED                 5
+TRANSACTIONS REJECTED               0
+OVER LIMIT, NO INTEREST             0

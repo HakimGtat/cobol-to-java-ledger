@@ -1,0 +1,15 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  30  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+
+OPENING BALANCE                          0.00
++ CHARGES                                0.00
+- PAYMENTS                               0.00
++ ADJUSTMENTS                            0.00
++ INTEREST                               0.00
+= CLOSING BALANCE                        0.00
+
+ACCOUNTS                            0
+TRANSACTIONS READ                   0
+TRANSACTIONS POSTED                 0
+TRANSACTIONS REJECTED               0
+OVER LIMIT, NO INTEREST             0

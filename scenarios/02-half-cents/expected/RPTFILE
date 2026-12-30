@@ -1,0 +1,22 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  73  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+000001 HALF CENT UP                  14.50            0.00            0.00            0.00            0.15           14.65
+000002 JUST UNDER HALF               14.49            0.00            0.00            0.00            0.14           14.63
+000003 JUST OVER HALF                14.51            0.00            0.00            0.00            0.15           14.66
+000004 HALF CENT, EVEN                2.50            0.00            0.00            0.00            0.05            2.55
+000005 BELOW ONE CENT                 0.04            0.00            0.00            0.00            0.00            0.04
+000006 CREDIT BALANCE                14.50-           0.00            0.00            0.00            0.00           14.50-
+000007 DOUBLE LOSES A CENT           45.50            0.00            0.00            0.00            0.46           45.96
+
+OPENING BALANCE                         77.04
++ CHARGES                                0.00
+- PAYMENTS                               0.00
++ ADJUSTMENTS                            0.00
++ INTEREST                               0.95
+= CLOSING BALANCE                       77.99
+
+ACCOUNTS                            7
+TRANSACTIONS READ                   0
+TRANSACTIONS POSTED                 0
+TRANSACTIONS REJECTED               0
+OVER LIMIT, NO INTEREST             0

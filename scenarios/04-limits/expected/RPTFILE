@@ -1,0 +1,18 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  30  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+000001 NEAR THE LIMIT         9,999,990.00            0.00            0.00            0.00            0.00    9,999,990.00  *
+000002 CHARGE TOO BIG         9,999,990.00            9.99            0.00            0.00            0.00    9,999,999.99
+000003 NEAR MINUS LIMIT       9,999,990.00-           0.00            0.00            0.00            0.00    9,999,990.00-
+
+OPENING BALANCE                  9,999,990.00
++ CHARGES                                9.99
+- PAYMENTS                               0.00
++ ADJUSTMENTS                            0.00
++ INTEREST                               0.00
+= CLOSING BALANCE                9,999,999.99
+
+ACCOUNTS                            3
+TRANSACTIONS READ                   3
+TRANSACTIONS POSTED                 1
+TRANSACTIONS REJECTED               2
+OVER LIMIT, NO INTEREST             1

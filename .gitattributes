@@ -1,0 +1,4 @@
+# The scenario files are compared byte for byte, so Git must not change their line endings.
+scenarios/** -text
+*.sh text eol=lf
+*.cbl text eol=lf

@@ -1,0 +1,4 @@
+NIGHTLY LEDGER UPDATE  RUN DATE 2026-12-29  INTEREST DAYS  30  PAGE    1
+ACCT   NAME                         OPENING         CHARGES        PAYMENTS     ADJUSTMENTS        INTEREST         CLOSING
+000001 FIRST                        100.00            1.00            0.00            0.00            0.42          101.42
+000003 THIRD                        100.00            0.00            0.00            0.00            0.41          100.41
