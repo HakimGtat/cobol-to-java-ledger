@@ -1,22 +1,25 @@
 package ledger;
 
 import java.io.BufferedReader;
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The nightly run. Both input files are sorted by account number, so one pass through them side by
  * side is enough, and only one account and one transaction are in memory at a time.
  */
 final class LedgerBatch implements AutoCloseable {
+    private final List<Closeable> openFiles = new ArrayList<>();
     private final RunParameters parameters;
     private final BufferedReader masterFile;
     private final BufferedReader transactionFile;
     private final LineWriter newMaster;
     private final LineWriter rejects;
-    private final LineWriter reportFile;
     private final LedgerReport report;
     private final ControlTotals totals = new ControlTotals();
 
@@ -25,19 +28,21 @@ final class LedgerBatch implements AutoCloseable {
     private String previousTransaction = "";
 
     LedgerBatch(Path input, Path output) throws IOException {
-        try (BufferedReader file = open(input, "PARMFILE")) {
-            String line = file.readLine();
+        try {
+            String line = open(input, "PARMFILE").readLine();
             if (line == null) {
                 throw new BatchAbort("PARMFILE IS EMPTY");
             }
             parameters = RunParameters.parse(line);
+            masterFile = open(input, "OLDMAST");
+            transactionFile = open(input, "TRANFILE");
+            newMaster = create(output, "NEWMAST");
+            rejects = create(output, "REJFILE");
+            report = new LedgerReport(create(output, "RPTFILE"), parameters);
+        } catch (BatchAbort abort) {
+            close(); // the files opened before the one that failed
+            throw abort;
         }
-        masterFile = open(input, "OLDMAST");
-        transactionFile = open(input, "TRANFILE");
-        newMaster = new LineWriter(output.resolve("NEWMAST"));
-        rejects = new LineWriter(output.resolve("REJFILE"));
-        reportFile = new LineWriter(output.resolve("RPTFILE"));
-        report = new LedgerReport(reportFile, parameters);
     }
 
     ControlTotals run() throws IOException {
@@ -130,9 +135,21 @@ final class LedgerBatch implements AutoCloseable {
     }
 
     // ISO-8859-1 maps every byte to one character, so column positions always line up.
-    private static BufferedReader open(Path directory, String name) {
+    private BufferedReader open(Path directory, String name) {
         try {
-            return Files.newBufferedReader(directory.resolve(name), StandardCharsets.ISO_8859_1);
+            BufferedReader file = Files.newBufferedReader(directory.resolve(name), StandardCharsets.ISO_8859_1);
+            openFiles.add(file);
+            return file;
+        } catch (IOException e) {
+            throw new BatchAbort("CANNOT OPEN " + name);
+        }
+    }
+
+    private LineWriter create(Path directory, String name) {
+        try {
+            LineWriter file = new LineWriter(directory.resolve(name));
+            openFiles.add(file);
+            return file;
         } catch (IOException e) {
             throw new BatchAbort("CANNOT OPEN " + name);
         }
@@ -140,12 +157,8 @@ final class LedgerBatch implements AutoCloseable {
 
     @Override
     public void close() throws IOException {
-        try (masterFile;
-                transactionFile;
-                newMaster;
-                rejects;
-                reportFile) {
-            // Closing is all this does.
+        for (Closeable file : openFiles) {
+            file.close();
         }
     }
 }

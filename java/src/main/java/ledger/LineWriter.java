@@ -1,13 +1,14 @@
 package ledger;
 
 import java.io.BufferedWriter;
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 /** Writes text lines the way COBOL does: no trailing spaces, and the same line ending everywhere. */
-final class LineWriter implements AutoCloseable {
+final class LineWriter implements Closeable {
     private final BufferedWriter out;
 
     LineWriter(Path file) throws IOException {
