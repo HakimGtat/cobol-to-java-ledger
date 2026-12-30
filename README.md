@@ -2,13 +2,18 @@
 
 A nightly COBOL batch program, rewritten in Java and tested to produce the same files, byte for byte.
 
-![The report written by the Java version, and a run of 200 random inputs where COBOL and Java output is identical](docs/report.png)
+[![Tests](https://github.com/HakimGtat/cobol-to-java-ledger/actions/workflows/tests.yml/badge.svg)](https://github.com/HakimGtat/cobol-to-java-ledger/actions/workflows/tests.yml)
+
+![One interest amount cut in half. The top half, from COBOL, reads 0.46. The bottom half, from a Java version with a rounding mistake, reads 0.45](docs/showcase.png)
+
+The picture is from the page in `showcase/`. Download the repository and open `showcase/index.html` to
+switch between ways of rounding and see which cents go wrong.
 
 | | |
 | --- | --- |
 | **Built with** | COBOL (GnuCOBOL), Java 21, Maven, JUnit |
 | **Does** | Posts charges, payments and adjustments to customer accounts, adds interest and prints a report |
-| **Tested** | Java output matches recorded COBOL output in 7 scenarios, including half-cent rounding and bad input. A script compares both programs on random input |
+| **Tested** | Java output matches recorded COBOL output in 7 scenarios, including half-cent rounding and bad input. Both programs also run on 1,000 random nights after every change |
 
 The COBOL program is in `cobol/LEDGER.cbl` and the Java version is in `java/`. This is a personal learning
 project. All customers, rates and amounts are made up.
@@ -26,6 +31,8 @@ project. All customers, rates and amounts are made up.
 
 Return code 0 is a clean run, 4 means rejected transactions or skipped interest need a look, and 16
 means the run stopped and its output must not be used.
+
+![The report written by the Java version, and a run of 200 random inputs where COBOL and Java output is identical](docs/report.png)
 
 ## Run the Java version
 
