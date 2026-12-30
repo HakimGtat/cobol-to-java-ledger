@@ -8,5 +8,6 @@ Every printout and result on the page comes from the real programs. To rebuild `
     scripts/compare.sh 1000 1
     python3 scripts/showcase_data.py
 
-The font is [Recursive](https://github.com/arrowtype/recursive), under the licence in
+The fonts are [Archivo](https://github.com/Omnibus-Type/Archivo) and
+[Recursive](https://github.com/arrowtype/recursive), under the licences in `archivo-license.txt` and
 `recursive-license.txt`.
