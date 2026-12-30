@@ -74,13 +74,13 @@ function print() {
 }
 
 function verdict() {
-  if (Number($("slide").value) > 0) return "Not lined up yet. Slide it fully left, or drag the sheet.";
+  if (Number($("slide").value) > 0) return "Not lined up yet. Slide the sheet fully left.";
   const night = choice("night");
   const cobol = LEDGER.cobol[night];
   if (differences.length === 0) {
     const printed = cobol.join("").replaceAll(" ", "").length.toLocaleString("en-CA");
     if (choice("java") === "shipped") return `Lined up. All ${printed} printed characters match.`;
-    return "It matches, but this Java has a rounding bug. An ordinary night hides it. Try the night full of half cents.";
+    return "It matches, but this Java has a bug that an ordinary night hides.";
   }
   const java = LEDGER.java[choice("java")][night];
   const { row } = differences[0];
@@ -88,8 +88,8 @@ function verdict() {
   const accounts = new Set(differences.map((d) => d.row).filter((r) => /^\d{6} /.test(cobol[r]))).size;
   const who = cobol[row].slice(7, 27).trim();
   const name = who.charAt(0) + who.slice(1).toLowerCase();
-  const more = accounts > 1 ? `${accounts} accounts are a cent short. The first is “${name}”` : `“${name}” is a cent short`;
-  return `${more}: COBOL charged ${interest(cobol[row])} interest, Java ${interest(java[row])}.`;
+  const more = accounts > 1 ? `${accounts} accounts are a cent short. “${name}”` : `“${name}” is a cent short`;
+  return `${more}: ${interest(cobol[row])} in COBOL, ${interest(java[row])} in Java.`;
 }
 
 function place(value) {
@@ -195,7 +195,7 @@ const FIELDS = [
     text: (raw) => {
       const minus = "}JKLMNOPQR".indexOf(raw[8]);
       const digit = minus >= 0 ? minus : "{ABCDEFGHI".indexOf(raw[8]);
-      return `The last character carries two facts at once: the digit ${digit} and a ${minus >= 0 ? "minus" : "plus"} sign. The decimal point is not stored, so both programs must know that the last two digits are cents.`;
+      return `The last character holds two things: the digit ${digit} and a ${minus >= 0 ? "minus" : "plus"} sign. The decimal point is not stored, so both programs must know that the last two digits are cents.`;
     },
   },
   {
@@ -216,12 +216,7 @@ function showRecord() {
     const raw = record.slice(field.from, field.to);
     button.setAttribute("aria-pressed", String(field.id === selected));
     button.setAttribute("aria-label", `${field.title(raw)}: ${raw.trim()}`);
-    button.replaceChildren(field.id === "balance" ? raw.slice(0, 8) : raw);
-    if (field.id === "balance") {
-      const sign = document.createElement("b");
-      sign.textContent = raw[8];
-      button.append(sign);
-    }
+    button.replaceChildren(raw);
   }
   const field = FIELDS.find((f) => f.id === selected);
   const raw = record.slice(field.from, field.to);
@@ -234,12 +229,13 @@ function showRecord() {
   box.replaceChildren();
   add(box, "h3", field.title(raw));
   add(box, "p", field.text(raw));
-  const list = document.createElement("dl");
-  for (const [term, value] of [["Columns", `${field.from + 1} to ${field.to}`], ["COBOL", field.picture], ["Java", field.java]]) {
-    add(list, "dt", term);
-    add(list, "dd", value);
-  }
-  box.append(list);
+  const layout = document.createElement("p");
+  layout.append(`Columns ${field.from + 1} to ${field.to}. `);
+  add(layout, "code", field.picture);
+  layout.append(" in COBOL, ");
+  add(layout, "code", field.java);
+  layout.append(" in Java.");
+  box.append(layout);
 }
 
 for (const field of FIELDS) {
@@ -253,7 +249,7 @@ for (const field of FIELDS) {
   $("strip").append(button);
 }
 
-const NOTE = "Try a minus sign and watch the last character.";
+const NOTE = "Try a minus sign.";
 $("amount").value = "956.63";
 $("amount-note").textContent = NOTE;
 $("amount").addEventListener("input", (event) => {
@@ -270,8 +266,8 @@ $("amount").addEventListener("input", (event) => {
 
 const OUTCOMES = [
   { code: "0", kind: "clean", text: "ran clean" },
-  { code: "4", kind: "look", text: "left something for a person to check" },
-  { code: "6", kind: "stopped", text: "stopped, because the input could not be trusted" },
+  { code: "4", kind: "look", text: "left something to check" },
+  { code: "6", kind: "stopped", text: "stopped on bad input" },
 ];
 for (const night of LEDGER.nights) {
   const sheet = document.createElement("i");
@@ -284,7 +280,7 @@ const summary = OUTCOMES.map((outcome) => {
   item.className = outcome.kind;
   const number = document.createElement("b");
   number.textContent = count;
-  item.append(number, outcome.text);
+  item.append(number, ` ${outcome.text}`);
   $("outcomes").append(item);
   return `${count} ${outcome.text}`;
 });
