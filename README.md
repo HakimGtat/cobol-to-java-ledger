@@ -1,10 +1,17 @@
 # Ledger migration: COBOL to Java
 
-A nightly batch program that posts charges, payments and adjustments to customer accounts and adds
-interest. It is written in COBOL (`cobol/LEDGER.cbl`) and rewritten in Java 21 (`java/`). The Java
-version must produce the same files as the COBOL version, byte for byte.
+A nightly COBOL batch program, rewritten in Java and tested to produce the same files, byte for byte.
 
-All customers, rates and amounts are made up.
+![The report written by the Java version, and a run of 200 random inputs where COBOL and Java output is identical](docs/report.png)
+
+| | |
+| --- | --- |
+| **Built with** | COBOL (GnuCOBOL), Java 21, Maven, JUnit |
+| **Does** | Posts charges, payments and adjustments to customer accounts, adds interest and prints a report |
+| **Tested** | Java output matches recorded COBOL output in 7 scenarios, including half-cent rounding and bad input. A script compares both programs on random input |
+
+The COBOL program is in `cobol/LEDGER.cbl` and the Java version is in `java/`. This is a personal learning
+project. All customers, rates and amounts are made up.
 
 ## Files
 
