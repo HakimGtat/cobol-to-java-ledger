@@ -1,0 +1,86 @@
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Recursive; src: url(recursive.woff2) format("woff2"); font-weight: 300 1000; font-display: swap; }
+
+/* Canadian banknote colours: the five's blue for COBOL, the fifty's red for Java,
+   and the hundred's brown for every word and number. */
+:root {
+  --cobol: #a9cdea;
+  --java: #f3a497;
+  --ink: #35160f;
+  --side: clamp(20px, 5vw, 72px);
+  --number: clamp(180px, min(26vw, 36vh), 380px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--java); }
+body { color: var(--ink); font: 450 1.125rem/1.5 Archivo, system-ui, sans-serif; overflow-x: clip; }
+.wrap { width: min(1240px, 100%); margin-inline: auto; padding-inline: var(--side); }
+h1, h2 { font-weight: 800; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.1vw, 3.5rem); max-width: 17em; }
+h2 { font-size: clamp(2rem, 4.1vw, 3.5rem); }
+h1 + p, h2 + p { margin-top: 14px; max-width: 58ch; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* The cut. The edge between the two colours runs through the middle of the number. */
+
+.top { background: var(--cobol); padding: clamp(28px, 4vw, 52px) 0 calc(var(--number) / 2 + clamp(20px, 3vw, 36px)); }
+.bottom { background: var(--java); padding-bottom: clamp(40px, 5vw, 64px); }
+.seam { position: relative; height: calc(var(--number) / 2 + 32px); }
+#number { position: absolute; left: var(--side); top: calc(var(--number) / -2); height: var(--number); width: calc(100% - 2 * var(--side)); overflow: visible; }
+#number text { font: 900 100px/1 Archivo, sans-serif; font-stretch: 98%; letter-spacing: -3px; fill: var(--ink); }
+.half { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.apart .java { transform: translate(5px, 3px); }
+.changing .java { transform: translateX(60px); transition: none; }
+.who { position: absolute; right: var(--side); font-weight: 700; }
+.who-cobol { bottom: calc(100% + 10px); }
+.who-java { top: 10px; }
+
+#verdict { min-height: 2.7em; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 650; line-height: 1.35; max-width: 62ch; text-wrap: pretty; }
+
+form { display: grid; margin-top: 14px; }
+fieldset { position: relative; border: 0; padding: 0 0 0 6.6em; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 20px; }
+legend { position: absolute; left: 0; top: 0; padding: 6px 0; }
+fieldset label { position: relative; cursor: pointer; }
+fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; padding: 6px 0; text-underline-offset: 0.28em; }
+fieldset label:hover span { text-decoration: underline 1px; }
+fieldset input:checked + span { font-weight: 800; text-decoration: underline 3px; }
+fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* The report. Two real printouts in the same place: one shows only the top half of each line,
+   the other only the bottom half. */
+
+.report { background: #fff; padding-block: clamp(56px, 8vw, 104px); }
+.paper { position: relative; margin-top: 36px; container-type: inline-size; }
+.paper pre {
+  color: transparent;
+  font: 500 calc(100cqw / 74.6)/2 Recursive, monospace;
+  font-variation-settings: "MONO" 1;
+  font-variant-ligatures: none;
+}
+#report-java { position: absolute; inset: 0; }
+.line { display: block; position: relative; height: 2em; }
+.line::before { content: attr(data-text); position: absolute; inset: 0; color: var(--ink); white-space: pre; }
+#report-cobol .line::before { clip-path: inset(0 0 50% 0); }
+#report-java .line::before { clip-path: inset(50% 0 0 0); }
+.off { position: absolute; top: 0.1em; height: 1.8em; border: 0.17em solid var(--ink); border-radius: 0.3em; }
+.folded { display: none; margin-top: 12px; }
+
+.nights { background: var(--cobol); padding-block: clamp(56px, 8vw, 104px); }
+.nights a { display: inline-block; margin-top: 32px; color: inherit; font-size: 1.35rem; font-weight: 800; text-underline-offset: 0.25em; }
+.nights small { display: block; margin-top: 14px; font-size: 1rem; }
+
+@media (max-width: 760px) {
+  :root { --number: 47vw; }
+  #number text { font-stretch: 75%; letter-spacing: -1px; }
+  .seam { height: calc(var(--number) / 2 + 20px); }
+  #verdict { min-height: 5.6em; }
+  form { gap: 14px; }
+  fieldset { column-gap: 18px; }
+  fieldset { padding-left: 0; }
+  legend { position: static; padding: 0; }
+  .who { display: none; }
+  .paper pre { font-size: calc(100cqw / 24.2); }
+  .folded { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .half { transition: none; } }
